@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>guardado de notas porcetaje</title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ==========================================
+         PANEL IZQUIERDO
+    =========================================== -->
+
+    <aside class="cover">
+
+        <div class="cover-top">
+
+            <div class="cover-mark">
+                V
+            </div>
+
+            <h1>
+                guardado<br>
+                Notas
+            </h1>
+
+            <p class="cover-sub">
+                usach · registro semestral
+            </p>
+
+        </div>
+
+
+        <!-- ESTUDIANTES -->
+
+        <div class="student-list-wrap">
+
+            <div class="student-list-head">
+
+                <span>
+                    Estudiantes
+                </span>
+
+                <button
+                    id="btn-nuevo-estudiante"
+                    class="btn-add"
+                    title="Agregar estudiante"
+                >
+                    +
+                </button>
+
+            </div>
+
+            <ul
+                id="lista-estudiantes"
+                class="student-list"
+            ></ul>
+
+        </div>
+
+
+        <p class="cover-foot">
+            HISTORIAL_SEMESTRAL.json
+        </p>
+
+    </aside>
+
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    =========================================== -->
+
+    <main class="pages">
+
+
+        <!-- VISTA VACÍA -->
+
+        <div
+            id="vista-vacia"
+            class="empty-state"
+        >
+
+            <div class="empty-stamp">
+                V
+            </div>
+
+            <p>
+                Elige un estudiante a la izquierda,
+                o agrega uno nuevo para comenzar
+                su historial.
+            </p>
+
+        </div>
+
+
+        <!-- VISTA ESTUDIANTE -->
+
+        <div
+            id="vista-estudiante"
+            class="student-view hidden"
+        >
+
+
+            <!-- CABECERA -->
+
+            <header class="student-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        Historial de
+                    </p>
+
+                    <h2 id="nombre-estudiante">
+                        —
+                    </h2>
+
+                </div>
+
+                <button
+                    id="btn-nueva-asignatura"
+                    class="btn-outline"
+                >
+                    Agregar asignatura
+                </button>
+
+            </header>
+
+
+            <!-- ASIGNATURAS -->
+
+            <div
+                id="tabs-asignaturas"
+                class="tabs"
+            ></div>
+
+
+            <!-- PANEL ASIGNATURA -->
+
+            <section
+                id="panel-asignatura"
+                class="subject-panel hidden"
+            >
+
+
+                <!-- TITULO -->
+
+                <div class="subject-toolbar">
+
+                    <h3 id="materia-titulo">
+                        —
+                    </h3>
+
+                    <button
+                        id="btn-borrar-asignatura"
+                        class="btn-danger-ghost"
+                    >
+                        Eliminar asignatura
+                    </button>
+
+                </div>
+
+
+                <!-- TABLA DE NOTAS -->
+
+                <div class="ledger">
+
+                    <div class="ledger-head">
+
+                        <span>
+                            Evaluación
+                        </span>
+
+                        <span>
+                            Nota
+                        </span>
+
+                        <span>
+                            Vale
+                        </span>
+
+                        <span></span>
+
+                    </div>
+
+                    <div
+                        id="filas-notas"
+                        class="ledger-body"
+                    ></div>
+
+                </div>
+
+
+                <!-- ESTADÍSTICAS -->
+
+                <div class="subject-stats">
+
+
+                    <div class="stat">
+
+                        <span class="stat-label">
+                            Promedio actual
+                        </span>
+
+                        <span
+                            id="stat-promedio"
+                            class="stat-value"
+                        >
+                            0,0
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <span class="stat-label">
+                            % evaluado
+                        </span>
+
+                        <span
+                            id="stat-evaluado"
+                            class="stat-value"
+                        >
+                            0%
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <span class="stat-label">
+                            % faltante
+                        </span>
+
+                        <span
+                            id="stat-faltante"
+                            class="stat-value"
+                        >
+                            100%
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="stat-estado-wrap"
+                        class="stat estado-wrap hidden"
+                    >
+
+                        <span
+                            id="stat-estado"
+                            class="stamp"
+                        >
+                            APROBADO
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EVALUACIONES FALTANTES -->
+
+                <div
+                    id="faltantes"
+                    class="faltantes"
+                ></div>
+
+
+                <!-- INGRESAR NOTA -->
+
+                <div class="add-grade">
+
+                    <h4>
+                        Ingresar nota
+                    </h4>
+
+                    <div class="add-grade-row">
+
+
+                        <select id="select-tipo">
+
+                            <option value="control">
+                                Control
+                            </option>
+
+                            <option value="pep">
+                                PEP
+                            </option>
+
+                            <option value="card">
+                                CARD
+                            </option>
+
+                            <option value="par">
+                                PAR
+                            </option>
+
+                        </select>
+
+
+                        <input
+                            id="input-nota"
+                            type="text"
+                            inputmode="decimal"
+                            placeholder="Ej: 5,5"
+                        >
+
+
+                        <button
+                            id="btn-agregar-nota"
+                            class="btn-solid"
+                        >
+                            Guardar nota
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="mensaje-nota"
+                        class="msg"
+                    ></p>
+
+                </div>
+
+
+                <!-- RECUPERACIÓN -->
+
+                <div
+                    id="recuperacion"
+                    class="recovery hidden"
+                >
+
+                    <h4>
+                        Calcular recuperación
+                    </h4>
+
+                    <div class="recovery-buttons">
+
+                        <button
+                            data-modo="par"
+                            class="btn-outline btn-sm"
+                        >
+                            Dar PAR
+                        </button>
+
+                        <button
+                            data-modo="card"
+                            class="btn-outline btn-sm"
+                        >
+                            Dar CARD
+                        </button>
+
+                        <button
+                            data-modo="ambas"
+                            class="btn-outline btn-sm"
+                        >
+                            Dar ambas
+                        </button>
+
+                    </div>
+
+                    <p
+                        id="recuperacion-resultado"
+                        class="recovery-result"
+                    ></p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ==========================================
+     MODAL
+=========================================== -->
+
+<div
+    id="modal-overlay"
+    class="modal-overlay hidden"
+>
+
+    <div class="modal">
+
+        <h3 id="modal-titulo">
+            Título
+        </h3>
+
+        <input
+            id="modal-input"
+            type="text"
+            placeholder=""
+        >
+
+        <p
+            id="modal-error"
+            class="msg error"
+        ></p>
+
+        <div class="modal-actions">
+
+            <button
+                id="modal-cancelar"
+                class="btn-outline"
+            >
+                Cancelar
+            </button>
+
+            <button
+                id="modal-confirmar"
+                class="btn-solid"
+            >
+                Guardar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+
+ESTUDIANTE: Daniel
+========================================
+
+ASIGNATURA: Quimica
+----------------------------------------
+Evaluación 1: PEP
+Nota: 34.0
+Porcentaje: 35%
+--------------------
+Evaluación 2: Control
+Nota: 34.0
+Porcentaje: 15%
+--------------------
+Evaluación 3: PEP
+Nota: 60.0
+Porcentaje: 35%
+--------------------
+Evaluación 4: Control
+Nota: 45.0
+Porcentaje: 15%
+--------------------
+Promedio actual: 44.75
+Porcentaje evaluado: 100%
+Porcentaje restante: 0%
+
+ASIGNATURA: Termienr
+----------------------------------------
+Promedio actual: 0.00
+Porcentaje evaluado: 0%
+Porcentaje restante: 100%

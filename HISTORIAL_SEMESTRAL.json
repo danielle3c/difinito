@@ -1,0 +1,100 @@
+{
+    "estudiantes": [
+        {
+            "id": 1,
+            "nombre": "daniel",
+            "asignaturas": [
+                {
+                    "id": 1,
+                    "nombre": "quimica",
+                    "notas": [
+                        {
+                            "id": 1,
+                            "tipo": "control",
+                            "nota": 4.2,
+                            "porcentaje": 15
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "nombre": "estadista y probabilidades",
+                    "notas": [
+                        {
+                            "id": 1,
+                            "tipo": "control",
+                            "nota": 5.3,
+                            "porcentaje": 15
+                        },
+                        {
+                            "id": 2,
+                            "tipo": "pep",
+                            "nota": 2.2,
+                            "porcentaje": 35
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "nombre": "calculo",
+                    "notas": [
+                        {
+                            "id": 1,
+                            "tipo": "control",
+                            "nota": 3.0,
+                            "porcentaje": 15
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "nombre": "tati",
+            "asignaturas": [
+                {
+                    "id": 1,
+                    "nombre": "estaditica",
+                    "notas": [
+                        {
+                            "id": 1,
+                            "tipo": "control",
+                            "nota": 5.3,
+                            "porcentaje": 15
+                        },
+                        {
+                            "id": 2,
+                            "tipo": "pep",
+                            "nota": 2.0,
+                            "porcentaje": 35
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "nombre": "quimica",
+                    "notas": [
+                        {
+                            "id": 1,
+                            "tipo": "control",
+                            "nota": 6.8,
+                            "porcentaje": 15
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "nombre": "calculo",
+                    "notas": [
+                        {
+                            "id": 1,
+                            "tipo": "control",
+                            "nota": 6.0,
+                            "porcentaje": 15
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
